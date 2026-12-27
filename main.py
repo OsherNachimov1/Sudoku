@@ -13,10 +13,12 @@ def is_valid(num, row, cul, board):
   return True
 
 def fill_diag():
-  board=[[0] * 9 for _ in range(9)]
+  board=[[None for _ in range(9)] for _ in range(9)]
   for ii in range(9):
     num = random.randint(1, 9)
     while not is_valid(num, ii, ii, board):
       num = random.randint(1, 9)
     board[ii][ii] = num
   return board
+  
+print(fill_diag())
