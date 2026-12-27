@@ -29,10 +29,10 @@ def fill_board(board, idx=None, idy=None):
           if is_valid(num, idx, idy, board):
             board[idx][idy] = num
             if fill_board(board):
-              return True
+              return board
             board[idx][idy] = None
         return False
-  return True
+  return board
 
 def delete_cells(board, amount):
   while 0 < amount:
