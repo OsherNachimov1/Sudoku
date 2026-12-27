@@ -20,5 +20,23 @@ def fill_diag():
       num = random.randint(1, 9)
     board[ii][ii] = num
   return board
-  
-print(fill_diag())
+
+def fill_board(board, idx=None, idy=None):
+  for idx in range(9):
+    for idy in range(9):
+      if board[idx][idy] is None:
+        for num in range(1, 10):
+          if is_valid(num, idx, idy, board):
+            board[idx][idy] = num
+            if fill_board(board):
+              return True
+            board[idx][idy] = None
+        return False
+  return True
+
+
+game = fill_diag()
+fill_board(game)
+print(game)
+
+
