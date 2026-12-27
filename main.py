@@ -1,6 +1,11 @@
 import random
 import copy
 
+EASY = 35
+MEDIUM = 46
+HARD = 52
+EXPERT = 57
+
 def is_valid(num, row, cul, board):
   if num in board[row]:
     return False
@@ -13,14 +18,20 @@ def is_valid(num, row, cul, board):
         return False
   return True
 
-def fill_diag():
+def fill_diag(seed=None):
   board=[[None for _ in range(9)] for _ in range(9)]
-  for ii in range(9):
-    num = random.randint(1, 9)
-    while not is_valid(num, ii, ii, board):
+  if seed is None:
+    for ii in range(9):
       num = random.randint(1, 9)
-    board[ii][ii] = num
-  return board
+      while not is_valid(num, ii, ii, board):
+        num = random.randint(1, 9)
+      board[ii][ii] = num
+    return board
+  else:
+    for ii in range(9):
+      if is_valid(int(seed[ii]), ii, ii, board):
+        board[ii][ii] = int(seed[ii])
+    return board
 
 def fill_board(board, idx=None, idy=None):
   for idx in range(9):
@@ -68,5 +79,5 @@ def delete_cells(board, amount):
 
 game = fill_diag()
 fill_board(game)
-game = delete_cells(game, 35)
+game = delete_cells(game, 0)
 print(game)
