@@ -1,4 +1,5 @@
 import random
+import copy
 
 def is_valid(num, row, cul, board):
   if num in board[row]:
@@ -34,31 +35,38 @@ def fill_board(board, idx=None, idy=None):
         return False
   return board
 
+def count_solutions(board):
+  solutions = 0
+  for idx in range(9):
+    for idy in range(9):
+      if board[idx][idy] is None:
+        for num in range(1, 10):
+          if is_valid(num, idx, idy, board):
+            board[idx][idy] = num
+            solutions += count_solutions(board)
+            board[idx][idy] = None
+        return solutions
+  return 1
+
 def delete_cells(board, amount):
   while 0 < amount:
-    counter = 0
+    solutions = 0
     i = random.randint(0, 8)
     j = random.randint(0, 8)
     while board[i][j] == None:
-      i = random.randint(0, 8)
-      j = random.randint(0, 8)
+        i = random.randint(0, 8)
+        j = random.randint(0, 8)
     temp = board[i][j]
     board[i][j] = None
-    for num in range(1, 10):
-      if is_valid(num, i, j, board):
-        counter += 1
-    if counter == 1:
-      amount -= 1
+    cpy_board = copy.deepcopy(board)
+    solutions = count_solutions(cpy_board)
+    if solutions == 1:
+        amount -= 1
     else:
-      board[i][j] = temp
+        board[i][j] = temp
   return board
-    
-
-
 
 game = fill_diag()
 fill_board(game)
 game = delete_cells(game, 35)
 print(game)
-
-
