@@ -1,3 +1,8 @@
+"""
+Authors:  1. Osher Nachimov - אושר נחימוב
+          2. Sofya Belakovsky - סופיה בלקובקי
+          3. Dima Norton - דימה נורטון
+"""
 import random
 import copy
 import sys
@@ -87,22 +92,24 @@ def delete_cells(board, amount):
   assumes: 1) board is valid board
            2) amount is uint less then 57
   """
+
+  cpy_board = copy.deepcopy(board)
+
   while 0 < amount:
     solutions = 0
     i = random.randint(0, 8)
     j = random.randint(0, 8)
-    while board[i][j] == None:
+    while cpy_board[i][j] == None:
         i = random.randint(0, 8)
         j = random.randint(0, 8)
-    temp = board[i][j]
-    board[i][j] = None
-    cpy_board = copy.deepcopy(board)
+    temp = cpy_board[i][j]
+    cpy_board[i][j] = None
     solutions = count_solutions(cpy_board)
     if solutions == 1:
         amount -= 1
     else:
-        board[i][j] = temp
-  return board
+        cpy_board[i][j] = temp
+  return cpy_board
 
 def print_board(board):
   """
@@ -120,16 +127,42 @@ def print_board(board):
     print(" ".join(row_str))
 
 def main():
-  """   args = sys.argv[1:]
-    for arg in args:
-      if arg == "-s":
-        print()
-      if arg == "-d":
-        print()"""
-  game = fill_diag()
-  game = fill_board(game)
-  game = delete_cells(game, EASY)
+  board = fill_diag()
+  board_full = fill_board(board)
+  board_holes = delete_cells(board_full, EASY)
+  game = copy.deepcopy(board_holes)
   print_board(game)
+  while(True):
+    x = input("enter x coordinat(0-8): ")
+    while not x.isdigit() or int(x) not in range(9):
+      print("error: x is not range 0-8, or x is not digit")
+      x = input("enter x coordinat(0-8): ")
+    col = int(x)
+    y = input("enter y coordinat(0-8): ")
+    while not y.isdigit() or int(y) not in range(9):
+      print("error: y is not range 0-8, or y is not digit")
+      y = input("enter y coordinat(0-8): ")
+    row = int(y)
+    num = input(f"enter number at {x},{y} coordinats: ")
+    while not num.isdigit() or int(num) not in range(0,10):
+      print("error: num is not in range 1-9, or num is not digit, 0 to delete")
+      num = input(f"enter number at {x},{y} coordinats: ")
+    num = int(num)
+
+    if board_holes[row][col] != None:
+      print("error: origin board coordinat, cant be changed")
+      print_board(game)
+    else:
+      valid = is_valid(num, row, col, game)
+      if num == 0:
+        game[row][col] = None
+      else:
+        game[row][col] = num
+      print_board(game)
+      print(valid)
+    if board_full == game:
+      print("!!!Congratulations!!!")
+      break
 
 if __name__ == "__main__":
   main()
