@@ -5,12 +5,10 @@ Authors:  1. Osher Nachimov - אושר נחימוב
 """
 import random
 import copy
-import sys
 
 EASY = 35
 MEDIUM = 46
 HARD = 52
-EXPERT = 57
 
 def is_valid(num, row, col, board):
   """
@@ -127,12 +125,24 @@ def print_board(board):
     print(" ".join(row_str))
 
 def main():
+  dificulty = input("choose dificulty (easy, medium, hard): ")
+  while dificulty not in "easy, medium, hard, expert":
+    print("error: invalid dificulty")
+    dificulty = input("choose dificulty (easy, medium, hard): ")
+  if dificulty == "easy":
+    dificulty = EASY
+  elif dificulty == "medium":
+    dificulty = MEDIUM
+  elif dificulty == "hard":
+    dificulty = HARD
+  
   board = fill_diag()
   board_full = fill_board(board)
-  board_holes = delete_cells(board_full, EASY)
+  board_holes = delete_cells(board_full, dificulty)
   game = copy.deepcopy(board_holes)
   print_board(game)
-  while(True):
+  end = False
+  while(not end):
     x = input("enter x coordinat(0-8): ")
     while not x.isdigit() or int(x) not in range(9):
       print("error: x is not range 0-8, or x is not digit")
@@ -162,7 +172,7 @@ def main():
       print(valid)
     if board_full == game:
       print("!!!Congratulations!!!")
-      break
+      end = True
 
 if __name__ == "__main__":
   main()
